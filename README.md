@@ -1,5 +1,4 @@
-
-# 2026_Atlas_Kumar
+# 2026_Atlas_Kang
 
 ## 1. Project overview
 
