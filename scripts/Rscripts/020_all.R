@@ -51,8 +51,14 @@ markers %>%
   ungroup() -> top20
 write_csv(top20, file = file.path(res_path, "top20_markers.csv"))
 
-## Check if there are RBC clusters
-features <- c("HBA1", "HBA2", "HBB")
+## feature plot
+features <- c(
+  "MKI67", "TOP2A", "MUC5AC", "TFF1", "MUC6", "PGA4", "ATP4B", "CHGA", "TRPM5", 
+  "TFF3", "CEACAM5","CEACAM6", "MSLN",
+  "JCHAIN", "CD79A", "CD3D", "CD3E", "TYROBP","S100A9", "C1QC", 
+  "DCN", "PDGFRA", "COL1A1", "PECAM1", "VWF", "PLVAP", "SOX10", "S100B",
+  "HBA1", "HBA2", "HBB"
+)
 purrr::walk(features, \(x) {
   save_fp(x, seu = seu, path = fp_path, pt.size = 2)
 })
