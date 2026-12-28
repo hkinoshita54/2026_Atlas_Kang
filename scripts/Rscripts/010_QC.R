@@ -2,8 +2,6 @@
 # 2026-12-19
 
 # Settings ----
-dataset <- "GSE206785"
-
 ## Make directories
 analysis_step <- "010_QC"
 wd <- getwd()
@@ -37,14 +35,16 @@ meta <- meta %>% select(Sample, Platform) %>% distinct()
 
 mtx <- readRDS("data/GSE206785_raw_matrix.rds")
 seu <- CreateSeuratObject(counts = mtx, min.cells = 3, min.features = 200)
+
+## organize metadata
 seu$orig.ident <- colnames(seu) %>% strsplit("-") %>% lapply("[",3) %>% unlist()
-seu$dataset <- dataset
+seu$dataset <- "GSE206785"
 seu[[]] <- left_join(seu[[]], gsm_sample, by = c("orig.ident" = "Sample"))
 seu[[]] <- left_join(seu[[]], meta, by = c("orig.ident" = "Sample"))
 seu$patient <- gsub(pattern = "[A-Z]", replacement = "", seu$orig.ident)
 seu$tissue_type <- gsub("[0-9]", "", seu$orig.ident)
 seu[[]] <- left_join(seu[[]], pts_data, by = c("patient" = "patient"))
-
+seu$sample <- seu$orig.ident
 seu[[]] <- mutate_if(seu[[]], is.character, as.factor)
 str(seu[[]])
 
